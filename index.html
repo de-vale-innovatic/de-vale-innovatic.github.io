@@ -1,0 +1,30 @@
+---
+layout: null
+---
+{%- comment -%} Sprachwahl. Die Knöpfe entstehen aus _data/sprachen.yml. Keine automatische Weiterleitung (ADR 0055). {%- endcomment -%}
+<!DOCTYPE html>
+<html lang="mul">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>De Vale Innovatic</title>
+  <meta name="description" content="De Vale Innovatic – Comic Kitchen">
+  <link rel="canonical" href="{{ site.url }}/">
+{%- for l in site.data.sprachen %}
+  <link rel="alternate" hreflang="{{ l.code }}" href="{{ site.url }}/{{ l.code }}/">
+{%- endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}/">
+  <link rel="stylesheet" href="/assets/css/stil.css">
+</head>
+<body>
+  <main class="karte wahl">
+    <h1>De Vale Innovatic</h1>
+    <img class="symbol" src="/assets/img/comic-kitchen-symbol.jpg" width="128" height="128" alt="Comic Kitchen">
+    <nav class="sprachwahl" aria-label="Language / Sprache">
+{%- for l in site.data.sprachen %}
+      <a class="knopf gross" href="/{{ l.code }}/" hreflang="{{ l.code }}" lang="{{ l.code }}">{{ l.name }}</a>
+{%- endfor %}
+    </nav>
+  </main>
+</body>
+</html>
