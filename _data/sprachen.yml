@@ -1,0 +1,24 @@
+# Eine Zeile pro Sprache. Reihenfolge = Reihenfolge in der Sprachleiste.
+# Neue Sprache: hier einen Eintrag ergänzen und den Ordner /<code>/ mit allen Seiten
+# anlegen (Kopie von /en/, Texte übersetzen). Mehr ist nicht nötig.
+#
+# code:         Ordnername und Sprachcode (ISO 639-1)
+# name:         Name der Sprache in der Sprache selbst (steht im Knopf)
+# startseite:   Linktext zur Startseite
+# privacy:      Linktext zur Datenschutzerklärung
+# kontakt:      Wort für „Kontakt“
+# sprache:      Beschriftung der Sprachleiste (für Screenreader)
+
+- code: de
+  name: Deutsch
+  startseite: Startseite
+  privacy: Datenschutzerklärung
+  kontakt: Kontakt
+  sprache: Sprache
+
+- code: en
+  name: English
+  startseite: Home
+  privacy: Privacy Policy
+  kontakt: Contact
+  sprache: Language

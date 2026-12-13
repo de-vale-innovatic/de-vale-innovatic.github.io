@@ -1,0 +1,41 @@
+{%- comment -%}
+  Gemeinsame Vorlage für alle Seiten in /<sprache>/.
+  Jede Seite setzt im Kopf: layout: seite, lang: <code>, title, description.
+  Die Sprachleiste entsteht aus _data/sprachen.yml und führt auf dieselbe Seite in der anderen Sprache.
+{%- endcomment -%}
+{%- for l in site.data.sprachen -%}{%- if l.code == page.lang -%}{%- assign t = l -%}{%- endif -%}{%- endfor -%}
+{%- assign praefix = "/" | append: page.lang -%}
+{%- assign rest = page.url | remove_first: praefix -%}
+<!DOCTYPE html>
+<html lang="{{ page.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+{%- for l in site.data.sprachen %}
+  <link rel="alternate" hreflang="{{ l.code }}" href="{{ site.url }}/{{ l.code }}{{ rest }}">
+{%- endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}/">
+  <link rel="stylesheet" href="/assets/css/stil.css">
+</head>
+<body>
+  <header class="kopf">
+    <a class="marke" href="/{{ page.lang }}/">De Vale Innovatic</a>
+    <nav class="sprachen" aria-label="{{ t.sprache }}">
+{%- for l in site.data.sprachen %}
+      {% if l.code == page.lang %}<span class="knopf aktiv" aria-current="page" lang="{{ l.code }}">{{ l.name }}</span>{% else %}<a class="knopf" href="/{{ l.code }}{{ rest }}" hreflang="{{ l.code }}" lang="{{ l.code }}">{{ l.name }}</a>{% endif %}
+{%- endfor %}
+    </nav>
+  </header>
+  <main class="karte">
+{{ content }}
+  </main>
+  <footer class="fuss">
+    <a href="/{{ page.lang }}/">{{ t.startseite }}</a> ·
+    <a href="/{{ page.lang }}/comic-kitchen/privacy/">{{ t.privacy }}</a> ·
+    {{ t.kontakt }}: <a href="mailto:de.vale.innovatic@gmail.com">de.vale.innovatic@gmail.com</a>
+  </footer>
+</body>
+</html>

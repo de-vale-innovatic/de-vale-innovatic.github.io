@@ -1,0 +1,159 @@
+/* Look wie das Menü im Spiel: türkiser Rahmen, cremefarbene Fläche, dicker dunkelbrauner Umriss. */
+/* Schriften werden selbst ausgeliefert (OFL, Lizenztexte in /assets/fonts/). */
+
+@font-face {
+  font-family: "Grandstander";
+  src: url("/assets/fonts/Grandstander-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Rammetto One";
+  src: url("/assets/fonts/RammettoOne-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --tuerkis: #40a6b5;
+  --tuerkis-dunkel: #0d3f45;
+  --creme: #fff2d6;
+  --braun: #4a2c17;
+  --gelb: #ffe14a;
+  --umriss: 5px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 16px;
+  background: var(--tuerkis);
+  color: var(--braun);
+  font-family: "Grandstander", "Trebuchet MS", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.kopf, .karte, .fuss {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.marke {
+  font-family: "Rammetto One", "Grandstander", sans-serif;
+  font-size: 1.15rem;
+  color: var(--gelb);
+  text-decoration: none;
+  text-shadow:
+    -2px -2px 0 var(--tuerkis-dunkel), 2px -2px 0 var(--tuerkis-dunkel),
+    -2px 2px 0 var(--tuerkis-dunkel), 2px 2px 0 var(--tuerkis-dunkel),
+    0 3px 0 var(--tuerkis-dunkel);
+}
+
+.sprachen { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.karte {
+  background: var(--creme);
+  border: var(--umriss) solid var(--braun);
+  border-radius: 24px;
+  padding: 24px 20px;
+  box-shadow: 0 6px 0 var(--tuerkis-dunkel);
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+h1, h2 {
+  font-family: "Rammetto One", "Grandstander", sans-serif;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--braun);
+  hyphens: manual;
+  overflow-wrap: break-word;
+}
+h1 { font-size: 1.6rem; margin: 0 0 16px; }
+h2 { font-size: 1.15rem; margin: 28px 0 6px; }
+
+p { margin: 0 0 14px; }
+.lead { font-size: 1.15rem; }
+
+a { color: #1d6f7a; text-decoration-thickness: 2px; }
+a:hover, a:focus { color: var(--tuerkis-dunkel); }
+
+.knopf {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 6px 16px;
+  background: var(--creme);
+  color: var(--braun);
+  border: 3px solid var(--braun);
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 3px 0 var(--braun);
+}
+.knopf:hover, .knopf:focus { background: var(--gelb); color: var(--braun); }
+.knopf.aktiv { background: var(--gelb); }
+.knopf.gross { font-size: 1.25rem; padding: 10px 28px; }
+
+.kachel {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 8px 0 24px;
+  padding: 14px;
+  background: #fff;
+  border: 4px solid var(--braun);
+  border-radius: 20px;
+  box-shadow: 0 5px 0 var(--tuerkis);
+  color: var(--braun);
+  text-decoration: none;
+  font-family: "Rammetto One", "Grandstander", sans-serif;
+  font-size: 1.25rem;
+}
+.kachel:hover, .kachel:focus { background: var(--gelb); color: var(--braun); }
+.kachel img { border-radius: 18px; border: 3px solid var(--braun); flex-shrink: 0; }
+
+img { max-width: 100%; height: auto; }
+.titel {
+  display: block;
+  border: 4px solid var(--braun);
+  border-radius: 16px;
+  margin: 0 0 16px;
+}
+
+.fuss {
+  margin-top: 18px;
+  text-align: center;
+  line-height: 2.2;
+  color: var(--creme);
+  font-size: 16px;
+}
+.fuss a { color: var(--creme); }
+.fuss a:hover, .fuss a:focus { color: var(--gelb); }
+
+/* Sprachwahl auf / */
+.wahl { margin-top: 10vh; text-align: center; }
+.wahl .symbol { border-radius: 24px; border: 4px solid var(--braun); margin: 0 auto 20px; display: block; }
+.sprachwahl { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+
+@media (max-width: 420px) {
+  body { font-size: 17px; padding: 10px; }
+  .karte { padding: 18px 14px; border-radius: 18px; }
+  h1 { font-size: 1.3rem; }
+  h2 { font-size: 1.05rem; }
+}
