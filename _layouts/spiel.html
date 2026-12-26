@@ -1,0 +1,12 @@
+---
+layout: seite
+---
+{%- comment -%}
+  Seite eines Spiels. Im Kopf der Seite: layout: spiel, spiel: <ordner aus _data/spiele.yml>, lang, title, description.
+{%- endcomment -%}
+{%- for l in site.data.sprachen -%}{%- if l.code == page.lang -%}{%- assign t = l -%}{%- endif -%}{%- endfor -%}
+{%- for s in site.data.spiele -%}{%- if s.ordner == page.spiel -%}{%- assign spiel = s -%}{%- endif -%}{%- endfor -%}
+<h1>{{ page.title }}</h1>
+<img class="titel" src="/assets/img/{{ spiel.ordner }}-titel.jpg" width="800" height="391" alt="{{ spiel.name }}">
+<p class="lead">{{ page.description }}</p>
+<p><a class="knopf" href="/{{ page.lang }}/privacy/">{{ t.privacy }}</a></p>

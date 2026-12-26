@@ -1,0 +1,13 @@
+# Ein Eintrag je Spiel. Reihenfolge = Reihenfolge der Kacheln auf der Startseite.
+# Daraus entstehen die Kacheln, die Bilder der Spielseiten und die Liste in der Datenschutzerklärung.
+# Neues Spiel: siehe README.md.
+#
+# ordner:  Ordnername unter /<sprache>/, zugleich Anfang der Bildnamen in assets/img/
+#          (<ordner>-symbol.jpg 256 × 256, <ordner>-titel.jpg 800 × 391)
+# name:    Name des Spiels, in allen Sprachen gleich
+
+- ordner: comic-kitchen
+  name: Comic Kitchen
+
+- ordner: comic-kitchen-runner
+  name: Comic Kitchen Runner

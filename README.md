@@ -1,14 +1,9 @@
 # de-vale-innovatic.github.io
 
-Webseite von De Vale Innovatic mit der Datenschutzerklärung für die App „Comic Kitchen“.
+Webseite von De Vale Innovatic: je Spiel eine Seite und eine Datenschutzerklärung für alle Spiele.
 Adresse: https://de-vale-innovatic.github.io/
 
-## Woher die Texte kommen
-
-Einzige Quelle für Aufbau und Texte ist das Repository `marcuslabohm-svg/comic-kitchen`,
-Datei `docs/Webseite_und_Datenschutz.md` (Entscheidungen ADR 0054 und 0055).
-Kurzbeschreibungen der Spielseite: dort `docs/Store_Eintrag.md` §2 und §3.
-**Änderungen zuerst dort, dann hier.**
+Einzige Quelle für Aufbau und Texte ist dieses Repository.
 
 ## Aufbau
 
@@ -18,21 +13,37 @@ Beim Besucher kommt nur statisches HTML und CSS an: kein JavaScript, keine Cooki
 | Datei | Adresse | Inhalt |
 |---|---|---|
 | `index.html` | `/` | Sprachwahl |
-| `<sprache>/index.html` | `/<sprache>/` | Startseite |
-| `<sprache>/comic-kitchen/index.html` | `/<sprache>/comic-kitchen/` | Spielseite |
-| `<sprache>/comic-kitchen/privacy/index.html` | `/<sprache>/comic-kitchen/privacy/` | Datenschutzerklärung |
+| `<sprache>/index.html` | `/<sprache>/` | Startseite mit einer Kachel je Spiel |
+| `<sprache>/<spiel>/index.html` | `/<sprache>/<spiel>/` | Spielseite: nur Name und ein Satz im Kopf der Datei |
+| `<sprache>/privacy/index.html` | `/<sprache>/privacy/` | Datenschutzerklärung für alle Spiele |
+| `<sprache>/comic-kitchen/privacy/index.html` | `/<sprache>/comic-kitchen/privacy/` | dieselbe Erklärung unter der alten Adresse, die in der Play Console steht |
+| `_includes/datenschutz_<sprache>.html` | – | Text der Datenschutzerklärung |
+| `_includes/kacheln.html` | – | Kacheln der Startseite |
 | `_layouts/seite.html` | – | gemeinsame Vorlage: Kopf, Sprachleiste, Fußzeile |
+| `_layouts/spiel.html` | – | Vorlage der Spielseiten |
 | `_data/sprachen.yml` | – | Liste der Sprachen und kurze Beschriftungen |
+| `_data/spiele.yml` | – | Liste der Spiele |
 | `assets/css/stil.css` | – | Aussehen |
 | `assets/fonts/` | – | Grandstander Bold und Rammetto One mit OFL-Lizenz, unverändert |
-| `assets/img/` | – | App-Symbol und Titelgrafik, verkleinert |
+| `assets/img/` | – | je Spiel App-Symbol und Titelgrafik, verkleinert |
 
-Sprachen: `de`, `en`. Link für die Play Console: https://de-vale-innovatic.github.io/de/comic-kitchen/privacy/
+Sprachen: `de`, `en`. Link für die Play Console: https://de-vale-innovatic.github.io/de/privacy/
+
+## Neues Spiel hinzufügen
+
+1. In `_data/spiele.yml` einen Eintrag ergänzen. Kachel und Name in der Datenschutzerklärung entstehen daraus.
+2. `<ordner>-symbol.jpg` (256 × 256) und `<ordner>-titel.jpg` (800 × 391) nach `assets/img/` legen.
+3. Je Sprache einen Ordner einer Spielseite kopieren und im Kopf `spiel`, `title` und `description` anpassen.
+4. Prüfen, ob die Datenschutzerklärung für das Spiel stimmt. Sie sagt: keine Daten, kein Internet, keine Werbung, keine Käufe.
 
 ## Neue Sprache hinzufügen
 
-1. Ordner `en/` kopieren, z. B. nach `fr/`.
-2. In jeder Datei im Kopf `lang: fr` setzen und die Texte übersetzen (Links auf `/fr/…` anpassen).
+1. Ordner `en/` kopieren, z. B. nach `fr/`, dazu `_includes/datenschutz_en.html` nach `_includes/datenschutz_fr.html`.
+2. In jeder Datei im Kopf `lang: fr` setzen, die Texte übersetzen und auf den Seiten unter `privacy/` die neue Datei einbinden.
 3. In `_data/sprachen.yml` einen Eintrag für `fr` ergänzen.
 
 Die Sprachleiste auf allen Seiten bekommt den neuen Knopf dann von selbst.
+
+## Persönliche Angaben
+
+Nur wie in der Datenschutzerklärung: kein voller Nachname, keine Anschrift, keine Telefonnummer, keine private E-Mail-Adresse.
