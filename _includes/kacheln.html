@@ -1,0 +1,6 @@
+{%- for s in site.data.spiele %}
+<a class="kachel" href="/{{ page.lang }}/{{ s.ordner }}/">
+  <img src="/assets/img/{{ s.ordner }}-symbol.jpg" width="96" height="96" alt="">
+  <span>{{ s.name }}</span>
+</a>
+{%- endfor %}

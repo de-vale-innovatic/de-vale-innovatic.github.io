@@ -1,5 +1,5 @@
 # Webseite De Vale Innovatic – gebaut von GitHub Pages mit Jekyll.
-# Aufbau und Texte: Repository marcuslabohm-svg/comic-kitchen, docs/Webseite_und_Datenschutz.md (ADR 0055).
+# Aufbau und Texte: README.md.
 title: De Vale Innovatic
 url: "https://de-vale-innovatic.github.io"
 baseurl: ""
