@@ -34,7 +34,7 @@ Sprachen: `de`, `en`. Link für die Play Console: https://de-vale-innovatic.gith
 1. In `_data/spiele.yml` einen Eintrag ergänzen. Kachel und Name in der Datenschutzerklärung entstehen daraus.
 2. `<ordner>-symbol.jpg` (256 × 256) und `<ordner>-titel.jpg` (800 × 391) nach `assets/img/` legen.
 3. Je Sprache einen Ordner einer Spielseite kopieren und im Kopf `spiel`, `title` und `description` anpassen.
-4. Prüfen, ob die Datenschutzerklärung für das Spiel stimmt. Sie sagt: keine Daten, kein Internet, keine Werbung, keine Käufe.
+4. Prüfen, ob die Datenschutzerklärung für das Spiel stimmt. Sie sagt: keine Daten, keine Werbung, keine Käufe, und je Spiel, ob es eine Internet-Berechtigung hat (Abschnitt 1).
 
 ## Neue Sprache hinzufügen
 
